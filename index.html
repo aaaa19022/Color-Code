@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>کد رنگی</title>
+<meta name="application-name" content="کد رنگی">
+<meta name="apple-mobile-web-app-title" content="کد رنگی">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23ffffff'/%3E%3Cg transform='rotate(-42 64 64)'%3E%3Cpath d='M52 18h24v61H52z' fill='%237c9cff' stroke='%23171717' stroke-width='5'/%3E%3Cpath d='M52 79h24l-12 31z' fill='%23f4b183' stroke='%23171717' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M48 18h32v12H48z' fill='%23171717'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+:root{--ink:#171717;--muted:#777;--line:#e5e5e5;--soft:#f7f7f7}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:Tahoma,Arial,sans-serif;padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom))}
+main{max-width:560px;margin:auto;padding-top:18px}
+header{display:flex;align-items:center;justify-content:space-between;margin:0 2px 20px}
+h1{font-size:21px;margin:0;font-weight:700}
+.sub{font-size:12px;color:var(--muted);margin-top:5px}
+.pickerrow{display:flex;gap:10px;align-items:stretch;direction:ltr}
+.square{position:relative;flex:1;min-width:0;height:min(68vw,310px);min-height:220px;border-radius:5px;overflow:hidden;touch-action:none;background:linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,transparent),hsl(0,100%,50%)}
+.cursor{position:absolute;width:22px;height:22px;border:3px solid #111;border-radius:50%;box-shadow:0 0 0 1px #fff;transform:translate(-50%,-50%);pointer-events:none;left:75%;top:75%}
+.huewrap{width:27px;position:relative;flex:none;border-radius:5px;overflow:hidden;touch-action:none;background:linear-gradient(to bottom,red,#ff0,#0f0,#0ff,#00f,#f0f,#f00)}
+.huecursor{position:absolute;left:-3px;right:-3px;height:12px;border:3px solid #111;border-radius:4px;background:transparent;box-shadow:0 0 0 1px #fff;top:0;transform:translateY(-50%);pointer-events:none}
+.hexrow{display:flex;align-items:center;gap:9px;margin-top:17px;direction:ltr}
+.preview-area{display:flex;align-items:center;justify-content:center;gap:22px;margin:2px 0 18px;direction:ltr}
+.preview-small{width:62px;height:62px;flex:none;border-radius:9px;border:1px solid #ddd;box-shadow:0 2px 8px #0000000d}
+.preview-large{width:min(44vw,190px);height:min(44vw,190px);min-width:145px;min-height:145px;border-radius:12px;border:1px solid #ddd;box-shadow:0 2px 8px #0000000d}
+@media(min-width:500px){.preview-large{width:190px;height:190px}}
+.hexinput{min-width:0;flex:1;border:1px solid #ddd;border-radius:10px;padding:12px 13px;font:19px Arial,sans-serif;color:#171717;direction:ltr;text-align:left;outline:none}
+button{border:1px solid #222;background:#222;color:#fff;border-radius:11px;padding:12px 17px;font:15px Tahoma,Arial,sans-serif;white-space:nowrap}
+button:active{opacity:.75}
+.codes{margin-top:17px;border-top:1px solid var(--line);padding-top:13px}
+.code{display:flex;align-items:center;gap:9px;margin:9px 0;direction:ltr}
+.code label{width:43px;font:12px Arial,sans-serif;color:#666;text-align:left}
+.code input{min-width:0;flex:1;border:1px solid #e5e5e5;border-radius:9px;padding:10px;background:#fafafa;color:#333;font:14px Arial,sans-serif;direction:ltr;text-align:left}
+.copy{padding:10px 13px;font-size:13px}
+details{margin-top:22px;border:1px solid var(--line);border-radius:13px;padding:14px}
+summary{font-size:14px;font-weight:bold;cursor:pointer;list-style:none}
+summary:after{content:"＋";float:left;color:#777}
+details[open] summary:after{content:"−"}
+.tools{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.tools button{background:#fff;color:#222;border-color:#ddd;flex:1}
+.palette{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.swatch{width:39px;height:39px;border:1px solid #ddd;border-radius:10px;padding:0;flex:none}
+.note{font-size:11px;color:#888;text-align:center;margin:13px 0 0;line-height:1.8}
+#status{font-size:12px;color:#47764b;min-height:18px;text-align:center;margin-top:8px}
+@media(min-width:500px){.square{height:300px}.preview{height:150px}.huewrap{width:30px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div><h1>رنگ‌ساز</h1><div class="sub">رنگ دلخواهت را دقیق انتخاب کن</div></div>
+</header>
+
+<div class="preview-area" aria-label="نمایش رنگ انتخاب‌شده">
+ <div class="preview-small" id="previewSmall" title="نمونه کوچک رنگ"></div>
+ <div class="preview-large" id="previewLarge" title="پیش‌نمایش بزرگ رنگ"></div>
+</div>
+<div class="pickerrow">
+ <div class="square" id="square" role="application" aria-label="کادر انتخاب شدت و روشنی رنگ">
+  <div class="cursor" id="cursor"></div>
+ </div>
+ <div class="huewrap" id="hue" role="slider" aria-label="انتخاب طیف رنگ">
+  <div class="huecursor" id="huecursor"></div>
+ </div>
+</div>
+
+<div class="hexrow">
+ <input class="hexinput" id="hex" value="#541C1C" spellcheck="false" aria-label="کد HEX">
+ <button id="copyHex">کپی</button>
+</div>
+<div class="codes">
+ <div class="code"><label>RGB</label><input id="rgb" readonly><button class="copy" data-copy="rgb">کپی</button></div>
+ <div class="code"><label>HSL</label><input id="hsl" readonly><button class="copy" data-copy="hsl">کپی</button></div>
+</div>
+<div id="status" aria-live="polite"></div>
+
+<section class="presets">
+ <div style="font-size:14px;font-weight:bold;margin:20px 2px 10px">رنگ‌های پیش‌ساخته</div>
+ <div class="palette" id="palette"></div>
+ <p class="note">روی هر رنگ بزن تا انتخاب شود و کد HEX و RGB آن را ببینی.</p>
+</section>
+<details>
+ <summary>امکانات بیشتر و تنظیمات</summary>
+ <div class="tools">
+  <button id="random">🎲 رنگ تصادفی</button>
+  <button id="reset">بازگشت به رنگ اولیه</button>
+ </div>
+</details>
+<p class="note">برای انتخاب رنگ: روی کادر بزرگ بکش؛ نوار باریک کنار آن طیف رنگ را عوض می‌کند.</p>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+let hue=0,sat=.72,val=.33;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+function hsvRgb(h,s,v){
+ let c=v*s,x=c*(1-Math.abs((h/60)%2-1)),m=v-c,r=0,g=0,b=0;
+ if(h<60)[r,g,b]=[c,x,0];else if(h<120)[r,g,b]=[x,c,0];else if(h<180)[r,g,b]=[0,c,x];else if(h<240)[r,g,b]=[0,x,c];else if(h<300)[r,g,b]=[x,0,c];else [r,g,b]=[c,0,x];
+ return [r,g,b].map(n=>Math.round((n+m)*255));
+}
+function rgbHex(a){return '#'+a.map(n=>n.toString(16).padStart(2,'0')).join('').toUpperCase()}
+function fromHex(str){
+ let code=str.trim().replace(/^#/,'');
+ if(/^[0-9a-f]{3}$/i.test(code))code=code.split('').map(c=>c+c).join('');
+ if(!/^[0-9a-f]{6}$/i.test(code))return null;
+ let [r,g,b]=[0,2,4].map(i=>parseInt(code.slice(i,i+2),16)).map(n=>n/255);
+ let max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min,h=0;
+ if(d){if(max===r)h=60*(((g-b)/d)%6);else if(max===g)h=60*((b-r)/d+2);else h=60*((r-g)/d+4);if(h<0)h+=360}
+ let saturation=max===0?0:d/max;
+ return [h,saturation,max];
+}
+function paint(){
+ const rgb=hsvRgb(hue,sat,val),hex=rgbHex(rgb),color=`hsl(${hue},100%,50%)`;
+ $('square').style.background=`linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,transparent),${color}`;
+ $('cursor').style.left=(sat*100)+'%';$('cursor').style.top=((1-val)*100)+'%';
+ $('huecursor').style.top=(hue/360*100)+'%';
+ $('hex').value=hex;$('previewSmall').style.background=hex;$('previewLarge').style.background=hex;
+ $('rgb').value=`rgb(${rgb.join(', ')})`;
+ let [r,g,b]=rgb.map(n=>n/255),max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min,l=(max+min)/2,ss=0,hh=0;
+ if(d){ss=d/(1-Math.abs(2*l-1));if(max===r)hh=((g-b)/d)%6;else if(max===g)hh=(b-r)/d+2;else hh=(r-g)/d+4;hh*=60;if(hh<0)hh+=360}
+ $('hsl').value=`hsl(${Math.round(hh)}, ${Math.round(ss*100)}%, ${Math.round(l*100)}%)`;
+}
+function pointSquare(e){
+ const rect=$('square').getBoundingClientRect();sat=clamp((e.clientX-rect.left)/rect.width);val=1-clamp((e.clientY-rect.top)/rect.height);paint();
+}
+function pointHue(e){
+ const rect=$('hue').getBoundingClientRect();hue=clamp((e.clientY-rect.top)/rect.height)*360;if(hue>=360)hue=359.9;paint();
+}
+function drag(el,fn){
+ let active=false;
+ el.addEventListener('pointerdown',e=>{active=true;el.setPointerCapture(e.pointerId);fn(e)});
+ el.addEventListener('pointermove',e=>{if(active)fn(e)});
+ el.addEventListener('pointerup',()=>active=false);
+ el.addEventListener('pointercancel',()=>active=false);
+}
+drag($('square'),pointSquare);drag($('hue'),pointHue);
+$('hex').addEventListener('change',e=>{let parsed=fromHex(e.target.value);if(parsed){[hue,sat,val]=parsed;paint();$('status').textContent='رنگ از روی کد وارد شد.'}else{$('status').textContent='کد معتبر نیست؛ مثل #541C1C وارد کن.';paint()}});
+async function copy(text){try{await navigator.clipboard.writeText(text)}catch{let t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}$('status').textContent='کد رنگ کپی شد ✓'}
+$('copyHex').onclick=() => copy($('hex').value);
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy($(b.dataset.copy).value));
+$('random').onclick=()=>{hue=Math.random()*360;sat=.25+Math.random()*.75;val=.25+Math.random()*.75;paint()};
+$('reset').onclick=()=>{[hue,sat,val]=fromHex('#541C1C');paint()};
+['#F44336','#E91E63','#9C27B0','#673AB7','#3F51B5','#2196F3','#00BCD4','#009688','#4CAF50','#CDDC39','#FFEB3B','#FF9800','#795548','#541C1C','#808080','#FFFFFF','#000000'].forEach(c=>{let b=document.createElement('button');b.className='swatch';b.style.background=c;b.title=c;b.setAttribute('aria-label',c);b.onclick=()=>{[hue,sat,val]=fromHex(c);paint()};$('palette').appendChild(b)});
+[hue,sat,val]=fromHex('#541C1C');paint();
+})();
+</script>
+</body>
+</html>
